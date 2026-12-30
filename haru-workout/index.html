@@ -14,6 +14,15 @@
   .meta { color: #56635a; font-size: 14px; }
   .tag { letter-spacing: .16em; font-size: 12px; color: #56635a; margin: 0; }
   section + section { border-top: 1px solid #d9e0d9; margin-top: 56px; padding-top: 30px; }
+  .feedback-box { background: #fff; border: 1px solid #d9e0d9; border-radius: 14px; padding: 18px; margin-top: 16px; }
+  .feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .feedback-box label { display: block; font-size: 13px; color: #56635a; margin-bottom: 4px; }
+  .feedback-box input, .feedback-box select, .feedback-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #cfd8cf; border-radius: 8px; background: #faf9f4; color: #232A25; }
+  .feedback-box textarea { min-height: 76px; resize: vertical; }
+  .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .feedback-actions button { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid #4a6b2a; background: #4a6b2a; color: #fff; cursor: pointer; }
+  .feedback-actions button.secondary { background: #fff; color: #4a6b2a; }
+  .feedback-status { font-size: 13px; color: #4a6b2a; margin: 8px 0 0; min-height: 1.4em; }
 </style>
 </head>
 <body>
@@ -26,14 +35,14 @@
   <section lang="ko">
     <p class="tag">HARU WORKOUT · 하루운동</p>
     <h1>하루운동 앱 지원</h1>
-    <p class="meta">Haru 맨몸 운동 · iPhone·iPad · 업데이트 2026-12-24</p>
+    <p class="meta">Haru 맨몸 운동 · iPhone·iPad · 업데이트 2026-12-30 (v1.0.1)</p>
     <p>온디바이스 MediaPipe 카메라 자세 인식으로 맨몸 운동 횟수를 자동으로 세고, 기기에만 안전하게 기록을 남기세요.</p>
 
     <h2>주요 기능</h2>
     <ul>
       <li><strong>온디바이스 MediaPipe 카메라 자세 인식:</strong> 기기 내부에서만 실시간으로 자세를 분석해 횟수를 계산합니다. 카메라 프레임·영상·사진은 저장되거나 Haru 서버로 업로드되지 않습니다.</li>
       <li><strong>로컬 운동 기록 및 알림:</strong> 회원가입 없이 운동 횟수·시간·날짜와 독려 알림이 기기 안에서만 관리됩니다.</li>
-      <li><strong>무료 이용 및 광고 안내:</strong> 무료 버전은 유휴 탐색 탭 전용 적응형 배너 광고(활성 카메라·운동 중 0회), 운동 완료 후 전면 광고(1일 최대 2회·3시간 쿨다운·보상형 30분 유예·첫 운동 생략), 선택형 24시간 보상형 광고 해제로 운영됩니다. 이전 구매자(레거시 이용자)의 무광고 상태는 그대로 유지됩니다.</li>
+      <li><strong>무료 이용 및 광고 안내 (v1.0.1):</strong> 무료 버전은 대기 탐색 탭 전용 적응형 배너 광고(카메라·운동 중 0회), 운동 완료 후 전면 광고(첫 운동 생략 · 2회차 이후 25초+ 정상 완료 시에만 · 1일 최대 2회 · 60분 쿨다운 · 당일 보상형 시청 시 자정까지 전면광고 전체 면제), 선택형 보상형 광고(24시간 확장 기능 열기 · 유휴 탭 배너 24시간 숨김 · 당일 자정까지 전면광고 면제)로 운영됩니다. 실제 유료 구매자만 영구 무광고 상태가 유지되며, 기존 무료 이용자(초기 버전 설치자)는 확장 기능만 영구 유지되고 일반 무료 광고 정책이 적용됩니다.</li>
     </ul>
 
     <h2>데이터 보관과 개인정보</h2>
@@ -42,19 +51,38 @@
     <h2>도움이 필요할 때</h2>
     <p>운영자: 서동찬 (DongchanSeo)<br>비공개 이메일 문의: <a href="mailto:eternalamour@naver.com">eternalamour@naver.com</a><br>공개 지원 게시판: <a href="https://github.com/DongchanSeo/DongchanSeo.github.io/issues/new?title=Haru%20Workout%20Support">GitHub 지원 게시판</a></p>
     <p>공개 게시판에는 앱 버전, 기기·iOS 버전과 재현 순서를 남겨 주시고 개인정보나 민감한 기록은 적지 마세요.</p>
+
+    <div class="feedback-box" id="feedback-ko" data-lang="ko">
+      <h3>10초 기능 건의 · 오인식 제보</h3>
+      <p class="meta">개인 운동 기록이나 카메라 영상은 포함되지 않습니다. 아래에서 제출 방식(공개 GitHub 이슈 · 복사 · 비공개 이메일)을 선택하세요.</p>
+      <div class="feedback-grid">
+        <div><label for="ko-ver">앱 버전</label><input id="ko-ver" name="version" maxlength="64" placeholder="1.0.1 (79)"></div>
+        <div><label for="ko-model">기기 모델</label><input id="ko-model" name="model" maxlength="64" placeholder="iPhone"></div>
+        <div><label for="ko-ios">iOS 버전</label><input id="ko-ios" name="ios" maxlength="64" placeholder="18.x"></div>
+        <div><label for="ko-goal">목표 태그</label><select id="ko-goal" name="goal"><option value="skip_or_unset">미설정</option><option value="quiet">무소음 야간 (quiet)</option><option value="consistency">하루 5분 (consistency)</option><option value="strength">개수 늘리기 (strength)</option></select></div>
+      </div>
+      <label for="ko-note">건의·오인식 내용 (10초 메모)</label>
+      <textarea id="ko-note" name="note" maxlength="600" placeholder="예: 스쿼트 횟수가 1회 덜/더 세어졌어요."></textarea>
+      <div class="feedback-actions">
+        <button type="button" data-action="github">공개 GitHub 이슈로 열기</button>
+        <button type="button" class="secondary" data-action="copy">내용 복사하기</button>
+        <button type="button" class="secondary" data-action="mail">비공개 이메일로 열기</button>
+      </div>
+      <p class="feedback-status" role="status" aria-live="polite"></p>
+    </div>
   </section>
 
   <section id="english" lang="en">
     <p class="tag">HARU WORKOUT</p>
     <h1>Haru Workout App Support</h1>
-    <p class="meta">iPhone and iPad · Updated December 24, 2026</p>
+    <p class="meta">iPhone and iPad · Updated December 30, 2026 (v1.0.1)</p>
     <p>Track bodyweight workout repetitions automatically with on-device MediaPipe camera posture tracking while keeping your records private on your device.</p>
 
     <h2>Key Features</h2>
     <ul>
       <li><strong>On-device MediaPipe camera posture tracking:</strong> Camera frames are analyzed strictly in real time on your device to count repetitions. Frames, videos, and photos are never stored or uploaded to Haru servers.</li>
       <li><strong>Local records and reminders:</strong> No account is required. Workout counts, durations, dates, and reminder notifications stay exclusively on your device.</li>
-      <li><strong>Free version and ads:</strong> The free version uses a subtle Adaptive Banner on idle browse tabs only (zero during active camera/workout), a Post-Workout Interstitial (max 2/day, 3h cooldown, 30m rewarded grace, skips 1st workout), and an optional 24h Rewarded Unlock. Previous purchasers (legacy users) keep their ad-free status.</li>
+      <li><strong>Free version and ads (v1.0.1):</strong> The free version uses a subtle Adaptive Banner on idle browse tabs only (zero during active camera/workout), a Post-Workout Interstitial (skips 1st workout; 2nd+ normal completions &ge; 25s only; max 2/day; 60m cooldown; watching a rewarded ad exempts forced interstitials until local midnight), and an optional Rewarded Unlock (unlocks bonus features and hides idle-tab banners for 24h, plus exempts forced interstitials until local midnight). Only actual paid purchasers retain permanent ad-free status; unpaid early-version users keep bonus features permanently while standard free-tier ad policies apply.</li>
     </ul>
 
     <h2>Data and Privacy</h2>
@@ -63,7 +91,152 @@
     <h2>Get Help</h2>
     <p>Operator: Dongchan Seo (DongchanSeo)<br>Private email: <a href="mailto:eternalamour@naver.com">eternalamour@naver.com</a><br>Public support board: <a href="https://github.com/DongchanSeo/DongchanSeo.github.io/issues/new?title=Haru%20Workout%20Support">GitHub support board</a></p>
     <p>When using the public board, include the app version, device/iOS version, and steps to reproduce the issue, and do not include personal information.</p>
+
+    <div class="feedback-box" id="feedback-en" data-lang="en">
+      <h3>10-Second Feedback &amp; Miscount Report</h3>
+      <p class="meta">No personal workout records or camera frames are included. Choose public GitHub issue, copy, or private email below.</p>
+      <div class="feedback-grid">
+        <div><label for="en-ver">App Version</label><input id="en-ver" name="version" maxlength="64" placeholder="1.0.1 (79)"></div>
+        <div><label for="en-model">Device Model</label><input id="en-model" name="model" maxlength="64" placeholder="iPhone"></div>
+        <div><label for="en-ios">iOS Version</label><input id="en-ios" name="ios" maxlength="64" placeholder="18.x"></div>
+        <div><label for="en-goal">Goal Tag</label><select id="en-goal" name="goal"><option value="skip_or_unset">Unset</option><option value="quiet">Quiet night (quiet)</option><option value="consistency">5 min daily (consistency)</option><option value="strength">More reps (strength)</option></select></div>
+      </div>
+      <label for="en-note">Your Note (10 sec)</label>
+      <textarea id="en-note" name="note" maxlength="600" placeholder="e.g., Squats missed or double-counted a rep."></textarea>
+      <div class="feedback-actions">
+        <button type="button" data-action="github">Open Public GitHub Issue</button>
+        <button type="button" class="secondary" data-action="copy">Copy Report Text</button>
+        <button type="button" class="secondary" data-action="mail">Open Private Email</button>
+      </div>
+      <p class="feedback-status" role="status" aria-live="polite"></p>
+    </div>
   </section>
 </main>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var MAX_FIELD_LEN = 64;
+  var CONTEXT_ALLOW = /^[a-z0-9_-]{1,32}$/i;
+  var validGoals = { quiet: 1, consistency: 1, strength: 1, skip_or_unset: 1 };
+
+  function cleanField(val) {
+    return String(val || "").replace(/[\r\n]+/g, " ").trim().slice(0, MAX_FIELD_LEN).replace(/[\uD800-\uDBFF]$/, "");
+  }
+
+  var rawVer = cleanField(params.get("version"));
+  var rawBuild = cleanField(params.get("build"));
+  var prefillVer = rawVer ? cleanField(rawBuild ? rawVer + " (" + rawBuild + ")" : rawVer) : "";
+  var prefillModel = cleanField(params.get("model"));
+  var prefillIos = cleanField(params.get("ios"));
+  var rawGoal = cleanField(params.get("goal"));
+  var prefillGoal = validGoals[rawGoal] ? rawGoal : "skip_or_unset";
+  var rawContext = cleanField(params.get("context"));
+  var prefillContext = CONTEXT_ALLOW.test(rawContext) ? rawContext : "web_support";
+
+  function buildReport(box, isKo) {
+    var ver = cleanField(box.querySelector('[name="version"]').value) || "1.0.1";
+    var model = cleanField(box.querySelector('[name="model"]').value) || (isKo ? "미입력" : "unknown");
+    var ios = cleanField(box.querySelector('[name="ios"]').value) || (isKo ? "미입력" : "unknown");
+    var goalRaw = cleanField(box.querySelector('[name="goal"]').value);
+    var goal = validGoals[goalRaw] ? goalRaw : "skip_or_unset";
+    var note = String(box.querySelector('[name="note"]').value || "").trim().slice(0, 600).replace(/[\uD800-\uDBFF]$/, "") || "-";
+    if (isKo) {
+      return {
+        subject: "[하루운동] 기능 건의 / 오인식 제보 (" + ver + ")",
+        body: "[하루운동] 기능 건의 / 오인식 제보 (" + ver + ")\n\n"
+          + "[기기 환경 (운동 기록 미포함)]\n"
+          + "- 기기 모델: " + model + "\n"
+          + "- iOS 버전: " + ios + "\n"
+          + "- 앱 버전: " + ver + "\n"
+          + "- 목표 태그: " + goal + "\n"
+          + "- 진입 위치: " + prefillContext + "\n\n"
+          + "[내용]\n" + note
+      };
+    }
+    return {
+      subject: "[Haru Workout] Feedback / Miscount Report (" + ver + ")",
+      body: "[Haru Workout] Feedback / Miscount Report (" + ver + ")\n\n"
+        + "[Device Context (no workout history)]\n"
+        + "- Model: " + model + "\n"
+        + "- iOS: " + ios + "\n"
+        + "- App: " + ver + "\n"
+        + "- Goal Tag: " + goal + "\n"
+        + "- Entry: " + prefillContext + "\n\n"
+        + "[Note]\n" + note
+    };
+  }
+
+  function existingMailBase() {
+    var link = document.querySelector('a[href^="mailto:"]');
+    return link ? link.getAttribute("href").split("?")[0] : null;
+  }
+
+  function fallbackCopy(text, status, isKo) {
+    var ok = false;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try {
+      ta.select();
+      ok = Boolean(document.execCommand("copy"));
+    } catch (e) {
+      ok = false;
+    } finally {
+      document.body.removeChild(ta);
+    }
+    status.textContent = ok
+      ? (isKo ? "제보 내용을 복사했어요." : "Report text copied.")
+      : (isKo ? "자동 복사에 실패했어요. 직접 선택해 복사해 주세요." : "Copy failed. Please select and copy manually.");
+  }
+
+  document.querySelectorAll(".feedback-box").forEach(function (box) {
+    var isKo = box.getAttribute("data-lang") === "ko";
+    var status = box.querySelector(".feedback-status");
+    if (prefillVer) box.querySelector('[name="version"]').value = prefillVer;
+    if (prefillModel) box.querySelector('[name="model"]').value = prefillModel;
+    if (prefillIos) box.querySelector('[name="ios"]').value = prefillIos;
+    box.querySelector('[name="goal"]').value = prefillGoal;
+
+    box.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-action]");
+      if (!btn) return;
+      var action = btn.getAttribute("data-action");
+      var report = buildReport(box, isKo);
+
+      if (action === "github") {
+        var url = "https://github.com/DongchanSeo/DongchanSeo.github.io/issues/new"
+          + "?title=" + encodeURIComponent(report.subject)
+          + "&body=" + encodeURIComponent(report.body);
+        window.open(url, "_blank", "noopener,noreferrer");
+        status.textContent = isKo
+          ? "공개 GitHub 이슈 작성 창을 새 탭으로 요청했어요. 열리지 않으면 팝업 차단을 해제하거나 위 GitHub 지원 게시판 링크를 이용해 주세요."
+          : "Requested public GitHub issue draft in a new tab. If it did not open, allow popups or use the public GitHub support board link above.";
+      } else if (action === "copy") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report.body).then(function () {
+            status.textContent = isKo ? "제보 내용을 복사했어요." : "Report text copied.";
+          }).catch(function () {
+            fallbackCopy(report.body, status, isKo);
+          });
+        } else {
+          fallbackCopy(report.body, status, isKo);
+        }
+      } else if (action === "mail") {
+        var mailBase = existingMailBase();
+        if (!mailBase) {
+          status.textContent = isKo ? "위 비공개 이메일 링크를 이용해 주세요." : "Please use the private email link above.";
+          return;
+        }
+        window.location.href = mailBase
+          + "?subject=" + encodeURIComponent(report.subject)
+          + "&body=" + encodeURIComponent(report.body);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
